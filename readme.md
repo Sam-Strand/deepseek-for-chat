@@ -1,7 +1,24 @@
+> ## Fork: `deepseek-for-chat`
+>
+> Форк [Vizards/deepseek-v4-for-copilot](https://github.com/Vizards/deepseek-v4-for-copilot) 0.9.6.
+> Добавлен патч, позволяющий BYOK-моделям DeepSeek работать без GitHub-авторизации:
+> держит `github.copilot.clientByokEnabled = true`, пока активен DeepSeek-провайдер
+> (иначе VS Code/Copilot Chat блокирует BYOK при протухшей GitHub-сессии или без VPN).
+>
+> Рекомендуемые настройки VS Code:
+> - `"chat.byokUtilityModelDefault": "mainAgent"`
+> - `"chat.tools.riskAssessment.enabled": false`
+> - `"chat.agent.thinking.generateTitles": false`
+>
+> Установка: скачайте `.vsix` из [Releases](https://github.com/Sam-Strand/deepseek-for-chat/releases)
+> → в VS Code `Extensions: Install from VSIX...`.
+>
+> Сборка релиза: пуш тега `v*` (версия тега должна совпадать с `version` в `package.json`).
+
 <h1 align="center">DeepSeek V4 for Copilot Chat</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/Vizards/deepseek-v4-for-copilot?style=for-the-badge&label=Version" alt="Version" />
+  <img src="https://img.shields.io/github/v/release/Sam-Strand/deepseek-for-chat?style=for-the-badge&label=Version" alt="Version" />
   <img src="https://vsmarketplacebadges.dev/installs-short/Vizards.deepseek-v4-for-copilot.svg?style=for-the-badge" alt="Installs" />
 </p>
 

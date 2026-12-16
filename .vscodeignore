@@ -1,0 +1,6 @@
+.github/**
+.gitignore
+.vscodeignore
+*.vsix
+artifacts/**
+node_modules/**
