@@ -31,7 +31,7 @@ exports.API_KEY_SECRET = 'deepseek-copilot.apiKey';
 exports.WELCOME_SHOWN_KEY = 'deepseek-copilot.welcomeShown';
 // ---- Walkthrough ----
 /** Walkthrough contribution ID. */
-exports.WALKTHROUGH_ID = 'Vizards.deepseek-v4-for-copilot#deepseekGettingStarted';
+exports.WALKTHROUGH_ID = 'Sam-Strand.deepseek-v4-for-copilot#deepseekGettingStarted';
 // ---- Model registry ----
 /** Available DeepSeek models exposed through the language model provider. */
 exports.MODELS = [
