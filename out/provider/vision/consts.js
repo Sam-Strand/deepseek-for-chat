@@ -11,7 +11,7 @@ exports.IMAGE_DESCRIPTION_SUFFIX = exports.IMAGE_DESCRIPTION_PREFIX = exports.IM
  */
 exports.MAX_TIMEOUT_MS = 2_147_483_647;
 /** Default model ID used for the vision proxy when auto-detection is enabled. */
-exports.DEFAULT_VISION_MODEL_ID = 'deepseek-v4-flash-vision-exp';
+exports.DEFAULT_VISION_MODEL_ID = 'deepseek-flash';
 /**
  * Prompt sent to the vision proxy model when describing image attachments
  * before forwarding them to text-only DeepSeek models.
