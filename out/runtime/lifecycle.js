@@ -19,6 +19,7 @@ async function activate(context) {
     (0, actions_1.registerActionUrls)(context);
     try {
         const provider = (0, provider_1.registerProvider)(context);
+        forceByokWithoutCopilotAuth(context);
         void (0, welcome_1.showWelcomeIfNeeded)(context, provider).catch((error) => {
             logger_1.logger.warn((0, i18n_1.t)('extension.welcomeFailed'), error);
         });
@@ -28,6 +29,32 @@ async function activate(context) {
         logger_1.logger.error('Failed to activate DeepSeek extension', error);
         void vscode_1.default.window.showErrorMessage((0, i18n_1.t)('extension.activateFailed'));
         throw error;
+    }
+}
+/**
+ * FORK PATCH: GitHub-авторизация не должна блокировать BYOK-модели.
+ *
+ * Встроенное расширение Copilot Chat при старте и при смене auth-состояния
+ * выставляет контекстный ключ `github.copilot.clientByokEnabled` в false,
+ * если GitHub-сессия есть, но Copilot-токен получить не удалось (например,
+ * нет доступа к api.github.com без VPN). После этого workbench скрывает
+ * BYOK-модели и блокирует отправку в чат (кнопка Sign In).
+ *
+ * Пока наш провайдер DeepSeek активен, принудительно держим ключ в true.
+ */
+function forceByokWithoutCopilotAuth(context) {
+    const apply = () => {
+        void vscode_1.default.commands
+            .executeCommand('setContext', 'github.copilot.clientByokEnabled', true)
+            .then(undefined, () => { });
+    };
+    apply();
+    // Copilot Chat пересчитывает ключ асинхронно после получения/потери токена.
+    // Небольшой периодический refresh гарантирует победу нашего значения.
+    const timer = setInterval(apply, 1000);
+    context.subscriptions.push(new vscode_1.default.Disposable(() => clearInterval(timer)));
+    if (vscode_1.default.lm && typeof vscode_1.default.lm.onDidChangeChatModels === 'function') {
+        context.subscriptions.push(vscode_1.default.lm.onDidChangeChatModels(() => apply()));
     }
 }
 function deactivate() {
