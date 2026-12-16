@@ -1,6 +1,6 @@
 {
-    "name": "deepseek-v4-for-copilot",
-    "displayName": "DeepSeek V4 for Copilot Chat",
+    "name": "deepseek-for-chat",
+    "displayName": "DeepSeek for Chat",
     "description": "Use DeepSeek V4.1 Flash in Copilot Chat with native vision, Vision Proxy, reasoning, and agent tools.",
     "icon": "resources/icon.png",
     "version": "0.1.0",
